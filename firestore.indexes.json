@@ -1,0 +1,78 @@
+{
+  "indexes": [
+    { "collectionGroup": "stock_ledger", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "sku", "order": "ASCENDING" },
+      { "fieldPath": "at",  "order": "DESCENDING" }
+    ]},
+    { "collectionGroup": "stock_ledger", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "source", "order": "ASCENDING" },
+      { "fieldPath": "at",     "order": "DESCENDING" }
+    ]},
+    { "collectionGroup": "stock_balance", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "sku", "order": "ASCENDING" },
+      { "fieldPath": "loc", "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "package_lines", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "packageId", "order": "ASCENDING" },
+      { "fieldPath": "sku",       "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "shipment_lines", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "shipmentId", "order": "ASCENDING" },
+      { "fieldPath": "sku",        "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "qc_tasks", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "status", "order": "ASCENDING" },
+      { "fieldPath": "createdAt", "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "count_tasks", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "sessionId", "order": "ASCENDING" },
+      { "fieldPath": "status",    "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "appointments", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "dockId", "order": "ASCENDING" },
+      { "fieldPath": "from", "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "pick_tasks", "queryScope": "COLLECTION", "fields": [
+        { "fieldPath": "waveId", "order": "ASCENDING" },
+        { "fieldPath": "status", "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "pick_tasks", "queryScope": "COLLECTION", "fields": [
+        { "fieldPath": "batchId", "order": "ASCENDING" },
+        { "fieldPath": "assignee", "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "appointments", "queryScope": "COLLECTION", "fields": [
+        { "fieldPath": "dockId", "order": "ASCENDING" },
+        { "fieldPath": "to", "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "task_audit", "queryScope": "COLLECTION", "fields": [
+        { "fieldPath": "action", "order": "ASCENDING" },
+        { "fieldPath": "at", "order": "DESCENDING" }
+    ]},
+    { "collectionGroup": "stock_ledger", "queryScope": "COLLECTION", "fields": [
+        { "fieldPath": "at", "order": "DESCENDING" },
+        { "fieldPath": "source", "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "pick_tasks", "queryScope": "COLLECTION", "fields": [
+        { "fieldPath": "batchId", "order": "ASCENDING" },
+        { "fieldPath": "from", "order": "ASCENDING" }
+    ]},
+    { "collectionGroup": "cc_discrepancies", "queryScope": "COLLECTION", "fields": [
+        { "fieldPath": "resolved", "order": "ASCENDING" },
+        { "fieldPath": "sessionId", "order": "ASCENDING" }
+    ]},
+     {
+      "collectionGroup": "stock_ledger",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "siteId", "order": "ASCENDING" },
+        { "fieldPath": "sku", "order": "ASCENDING" },
+        { "fieldPath": "loc", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "stock_ledger", "fieldPath": "at", "indexes": [ { "order": "ASCENDING" }, { "order": "DESCENDING" } ] },
+    { "collectionGroup": "task_audit", "fieldPath": "at", "indexes": [ { "order": "ASCENDING" }, { "order": "DESCENDING" } ] },
+    { "collectionGroup": "createdAt", "fieldPath": "createdAt", "indexes": [ { "order": "DESCENDING" } ] }
+  ]
+}

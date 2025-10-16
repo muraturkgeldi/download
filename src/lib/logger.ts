@@ -1,0 +1,7 @@
+export const log = {
+  info: (...args:any[]) => {
+    if (process.env.NODE_ENV !== "production") console.log("[INFO]", ...args);
+  },
+  warn: (...args:any[]) => console.warn("[WARN]", ...args),
+  error: (...args:any[]) => console.error("[ERROR]", ...args),
+};

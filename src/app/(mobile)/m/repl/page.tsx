@@ -1,0 +1,43 @@
+
+"use client";
+import { collection, onSnapshot, orderBy, query, where } from "firebase/firestore";
+import { db } from "@/lib/firebase/config";
+import { useEffect, useMemo, useState } from "react";
+import { enqueue } from "@/lib/offlineQueue";
+
+export default function ReplRun(){
+  const [rows,setRows]=useState<any[]>([]);
+  useEffect(()=> onSnapshot(query(collection(db,"replenishment_tasks"), where("status","in",["pending","assigned"]), orderBy("createdAt","asc")),
+    s=> setRows(s.docs.map(d=>({id:d.id, ...(d.data() as any)}))) ),[]);
+  const next = useMemo(()=> rows.find(r=>r.status!=="done"), [rows]);
+
+  async function claim(id:string){ await enqueue("claimReplTask", { taskId:id }); }
+  async function complete(id:string, qty:number){
+    const n = Number(prompt("Miktar", String(qty))||"0"); if (n<=0) return;
+    await enqueue("completeReplTask", { taskId:id, doneQty:n });
+  }
+
+  return (
+    <div className="space-y-3">
+      <div className="text-lg font-semibold">Replenishment (Top-Up)</div>
+      <div className="rounded-2xl border border-white/10 overflow-hidden">
+        <table className="w-full text-xs">
+          <thead className="bg-white/5"><tr><th className="px-2 py-1 text-left">SKU</th><th>Qty</th><th>From</th><th>To</th><th></th></tr></thead>
+          <tbody>
+            {rows.map(r=>(
+              <tr key={r.id} className="border-t border-white/10">
+                <td className="px-2 py-1">{r.sku}</td><td className="text-center">{r.qty}</td><td>{r.from}</td><td>{r.to}</td>
+                <td className="px-2 py-1 text-right">
+                  {r.status==="pending" && <button onClick={()=>claim(r.id)} className="px-2 py-1 rounded bg-amber-700">Al</button>}
+                  {r.status!=="done"   && <button onClick={()=>complete(r.id, r.qty)} className="ml-2 px-2 py-1 rounded bg-emerald-600">Tamamla</button>}
+                </td>
+              </tr>
+            ))}
+            {!rows.length && <tr><td colSpan={5} className="px-2 py-6 text-center text-white/60">Görev yok</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      {next && <div className="text-xs text-white/70">Sıradaki: {next.from} → {next.to} • {next.sku} x {next.qty}</div>}
+    </div>
+  );
+}

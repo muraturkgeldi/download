@@ -1,0 +1,25 @@
+version: "3.9"
+services:
+  app:
+    build: .
+    env_file: .env.production
+    restart: unless-stopped
+    networks: [wms]
+  print-bridge:
+    image: yourorg/print-bridge:latest
+    environment:
+      - RAW_ENABLED=true
+      - IPP_ENABLED=true
+    ports: ["8080:8080"]
+    networks: [wms]
+    restart: unless-stopped
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./ops/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ops/certs:/etc/nginx/certs:ro
+    depends_on: [app]
+    networks: [wms]
+    restart: unless-stopped
+networks: { wms: {} }

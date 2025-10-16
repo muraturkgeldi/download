@@ -1,0 +1,16 @@
+[Unit]
+Description=WMS Next.js
+After=network.target
+
+[Service]
+Type=simple
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/wms/.env.production
+WorkingDirectory=/opt/wms
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+User=wms
+
+[Install]
+WantedBy=multi-user.target
